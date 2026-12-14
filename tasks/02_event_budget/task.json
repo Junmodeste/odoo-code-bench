@@ -1,0 +1,5 @@
+{
+  "title": "One2many lines and stored computed fields",
+  "module": "event_budget",
+  "odoo_versions": ["19.0"]
+}

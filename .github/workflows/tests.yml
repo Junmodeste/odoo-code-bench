@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[test]" ruff
+      - run: ruff check .
+      - run: pytest
+
+  grader:
+    # The grader must pass every reference solution and fail an installable empty module.
+    # No model is called here: no API key, no cost.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: docker pull -q odoo:19 && docker pull -q postgres:16
+      - name: Reference solutions solve every task
+        run: odoo-code-bench run --provider reference --odoo 19.0 --expect "$(ls -d tasks/*/ | wc -l)"
+      - name: An empty module solves no task
+        run: odoo-code-bench run --provider null --odoo 19.0 --expect 0

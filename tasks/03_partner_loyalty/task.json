@@ -1,0 +1,5 @@
+{
+  "title": "Extend res.partner: fields, constraint, method and inherited view",
+  "module": "partner_loyalty",
+  "odoo_versions": ["19.0"]
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Model, views, menu and access rights",
+  "module": "library_book",
+  "odoo_versions": ["19.0"]
+}

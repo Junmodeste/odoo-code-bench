@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_repair_ticket" model="ir.sequence">
+        <field name="name">Repair Ticket</field>
+        <field name="code">repair.ticket</field>
+        <field name="prefix">RT/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

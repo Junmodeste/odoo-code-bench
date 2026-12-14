@@ -1,0 +1,5 @@
+{
+  "title": "Sequence, state machine and chatter tracking",
+  "module": "repair_ticket",
+  "odoo_versions": ["19.0"]
+}

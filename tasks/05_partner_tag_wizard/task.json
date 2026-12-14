@@ -1,0 +1,5 @@
+{
+  "title": "Transient wizard bound to the Action menu",
+  "module": "partner_tag_wizard",
+  "odoo_versions": ["19.0"]
+}
