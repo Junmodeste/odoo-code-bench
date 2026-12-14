@@ -94,6 +94,9 @@ class Grader:
                 shutil.copytree(module_dir, addons / task.module,
                                 ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
             shutil.copytree(task.bench_dir, addons / task.bench_module)
+            # tempfile makes the folder 0700: the container's odoo user could not read it on Linux.
+            for path in [addons, *addons.rglob("*")]:
+                path.chmod(0o755 if path.is_dir() else 0o644)
             db = f"ocb_{task.id}_{uuid.uuid4().hex[:6]}"
             name = f"ocb-odoo-{uuid.uuid4().hex[:8]}"
             cmd = [

@@ -32,6 +32,6 @@ jobs:
       - run: pip install -e .
       - run: docker pull -q odoo:19 && docker pull -q postgres:16
       - name: Reference solutions solve every task
-        run: odoo-code-bench run --provider reference --odoo 19.0 --expect "$(ls -d tasks/*/ | wc -l)"
+        run: odoo-code-bench run --provider reference --odoo 19.0 --expect "$(ls -d tasks/*/ | wc -l)" --verbose
       - name: An empty module solves no task
         run: odoo-code-bench run --provider null --odoo 19.0 --expect 0

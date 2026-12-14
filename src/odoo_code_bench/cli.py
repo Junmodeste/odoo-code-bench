@@ -59,6 +59,8 @@ def cmd_run(args):
             status = "PASS" if row["passed"] else "FAIL"
             print(f"{status} {task.id}: {row['tests_total']} tests, {row['tests_failed']} failed, "
                   f"{row['tests_errors']} errors {note}".rstrip(), flush=True)
+            if args.verbose and not row["passed"]:
+                print(row["log_tail"], flush=True)
     solved = sum(r["passed"] for r in results)
     report = {
         "provider": provider.name,
@@ -124,6 +126,7 @@ def make_parser():
     run.add_argument("--task", action="append", help="only this task id (repeatable)")
     run.add_argument("--out", type=Path, help="folder for the JSON results")
     run.add_argument("--expect", type=int, help="exit with an error unless exactly N tasks are solved")
+    run.add_argument("--verbose", action="store_true", help="print the end of the Odoo log of failed tasks")
     run.set_defaults(func=cmd_run)
 
     board = sub.add_parser("leaderboard", help="build the leaderboard from JSON results")
