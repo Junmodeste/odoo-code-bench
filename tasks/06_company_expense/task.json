@@ -1,0 +1,5 @@
+{
+  "title": "Multi-company records, record rules, aggregation and a QWeb report",
+  "module": "company_expense",
+  "odoo_versions": ["19.0"]
+}

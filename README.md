@@ -19,7 +19,7 @@ Pas de juge LLM, pas de comparaison de texte : un module réussit seulement s'il
 | 1 | Claude Code (Opus) | 19.0 | 5/5 (100 %) | 2026-12-14 |
 <!-- leaderboard:end -->
 
-Premier constat : Claude Code (`--model opus`, abonnement Pro) réussit les 5 tâches actuelles. Des tâches plus difficiles (rapports QWeb, contrôleurs, OWL, multi-société, portages entre versions) arrivent pour départager les modèles.
+Premier constat : Claude Code (`--model opus`, abonnement Pro) a réussi les 5 premières tâches (run du 2026-12-14, avant l'ajout de `06_company_expense` ; pas encore noté sur 6). Des tâches plus difficiles arrivent pour départager les modèles : la première, `06_company_expense`, porte sur le multi-société et un rapport QWeb ; suivront contrôleurs, OWL et portages entre versions.
 
 ### Les tâches (Odoo 19)
 
@@ -30,6 +30,7 @@ Premier constat : Claude Code (`--model opus`, abonnement Pro) réussit les 5 t�
 | `03_partner_loyalty` | héritage de `res.partner`, sélection calculée, `ValidationError`/`UserError`, héritage de vue |
 | `04_repair_ticket` | `ir.sequence`, machine à états, chatter et suivi des modifications (`mail.thread`) |
 | `05_partner_tag_wizard` | assistant (`TransientModel`), valeurs par défaut depuis le contexte, action liée au menu « Action » |
+| `06_company_expense` | multi-société : règle d'enregistrement selon les sociétés choisies, cohérence des sociétés (`check_company`), `Monetary`, agrégation `_read_group` qui respecte les règles, rapport PDF QWeb dans `web.external_layout` |
 
 Chaque tâche contient un énoncé (`prompt.md`), un module de tests cachés (`bench/`) et une solution de référence (`reference/`). La CI vérifie que le correcteur **réussit toutes les références et fait échouer un module vide** : un correcteur qui ne voit que du vert ne prouve rien.
 
@@ -41,7 +42,7 @@ Chaque tâche contient un énoncé (`prompt.md`), un module de tests cachés (`b
 ### Installation et utilisation
 
 1. `git clone https://github.com/Junmodeste/odoo-code-bench && cd odoo-code-bench && pip install -e .`
-2. Vérifier le correcteur : `odoo-code-bench run --provider reference --expect 5`
+2. Vérifier le correcteur : `odoo-code-bench run --provider reference --expect 6`
 3. Noter un modèle ou un agent, puis mettre à jour le classement :
 
 ```bash
@@ -70,7 +71,7 @@ No LLM judge, no text matching: a module passes only if it installs and passes e
 
 ### Leaderboard
 
-See the leaderboard above (same table for both languages). First finding: Claude Code (`--model opus`, Pro subscription) solves all 5 current tasks. Harder tasks (QWeb reports, controllers, OWL, multi-company, ports between versions) are coming to separate the models.
+See the leaderboard above (same table for both languages). First finding: Claude Code (`--model opus`, Pro subscription) solved the first 5 tasks (run of 2026-12-14, before `06_company_expense` was added; not yet graded on 6). Harder tasks are coming to separate the models: the first one, `06_company_expense`, covers multi-company and a QWeb report; controllers, OWL and ports between versions will follow.
 
 ### Tasks (Odoo 19)
 
@@ -81,6 +82,7 @@ See the leaderboard above (same table for both languages). First finding: Claude
 | `03_partner_loyalty` | `res.partner` inheritance, computed selection, `ValidationError`/`UserError`, view inheritance |
 | `04_repair_ticket` | `ir.sequence`, state machine, chatter and field tracking (`mail.thread`) |
 | `05_partner_tag_wizard` | wizard (`TransientModel`), defaults from the context, action bound to the "Action" menu |
+| `06_company_expense` | multi-company: record rule on the selected companies, company consistency (`check_company`), `Monetary`, `_read_group` aggregation that honours the rules, QWeb PDF report in `web.external_layout` |
 
 Each task has a prompt (`prompt.md`), a hidden tests addon (`bench/`) and a reference solution (`reference/`). CI checks that the grader **passes every reference and fails an empty module**: a grader that only ever shows green proves nothing.
 
@@ -92,7 +94,7 @@ Each task has a prompt (`prompt.md`), a hidden tests addon (`bench/`) and a refe
 ### Install and use
 
 1. `git clone https://github.com/Junmodeste/odoo-code-bench && cd odoo-code-bench && pip install -e .`
-2. Check the grader: `odoo-code-bench run --provider reference --expect 5`
+2. Check the grader: `odoo-code-bench run --provider reference --expect 6`
 3. Grade a model or an agent, then update the leaderboard (commands above).
 
 ### Security
