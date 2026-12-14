@@ -137,6 +137,8 @@ class AgentProvider(Provider):
             encoding="utf-8",
         )
         argv = [arg.replace("{prompt_file}", str(prompt_file)) for arg in self.argv]
+        # Without a shell, Windows does not apply PATHEXT: resolve "claude" to claude.cmd and the like.
+        argv[0] = shutil.which(argv[0]) or argv[0]
         try:
             proc = subprocess.run(argv, cwd=dest, capture_output=True, text=True, timeout=self.timeout,
                                   encoding="utf-8", errors="replace", check=False)
