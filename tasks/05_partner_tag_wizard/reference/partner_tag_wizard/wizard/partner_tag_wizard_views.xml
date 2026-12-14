@@ -17,6 +17,8 @@
         </field>
     </record>
 
+    <!-- XML ids: action_partner_tag_wizard instead of partner_tag_wizard_action, because the task
+         prompt and its hidden tests require this id. -->
     <record id="action_partner_tag_wizard" model="ir.actions.act_window">
         <field name="name">Add a Tag</field>
         <field name="res_model">partner.tag.wizard</field>

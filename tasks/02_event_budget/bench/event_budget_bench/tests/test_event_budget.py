@@ -50,6 +50,7 @@ class TestEventBudget(TransactionCase):
             self.assertIn(f'name="{name}"', form)
         self.assertTrue(self.env["ir.ui.menu"].search([("name", "=", "Event Budgets")]))
         user = new_test_user(self.env, login="ocb_budget", groups="base.group_user")
+        self.env.invalidate_all()
         budget = self.env["event.budget"].with_user(user).create({"name": "Mine"})
         budget.write({"line_ids": [(0, 0, {"name": "A", "unit_price": 5})]})
         self.assertEqual(budget.total, 5)

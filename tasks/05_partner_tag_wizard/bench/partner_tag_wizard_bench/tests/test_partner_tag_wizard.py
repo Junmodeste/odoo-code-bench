@@ -40,6 +40,7 @@ class TestPartnerTagWizard(TransactionCase):
     def test_form_as_internal_user(self):
         user = new_test_user(self.env, login="ocb_wizard", groups="base.group_user,base.group_partner_manager")
         env = self.env(user=user)
+        self.env.invalidate_all()
         with Form(env["partner.tag.wizard"].with_context(**self._context())) as form:
             form.category_id = self.vip.with_env(env)
         form.record.action_apply()

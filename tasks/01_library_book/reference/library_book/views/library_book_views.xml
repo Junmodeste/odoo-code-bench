@@ -32,11 +32,13 @@
         </field>
     </record>
 
+    <!-- XML ids: action_library_book instead of library_book_action, because the task prompt
+         and its hidden tests require this id. -->
     <record id="action_library_book" model="ir.actions.act_window">
         <field name="name">Books</field>
         <field name="res_model">library.book</field>
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_library_root" name="Library" action="action_library_book"/>
+    <menuitem id="library_book_menu_root" name="Library" action="action_library_book"/>
 </odoo>

@@ -35,11 +35,11 @@
         </field>
     </record>
 
-    <record id="action_repair_ticket" model="ir.actions.act_window">
+    <record id="repair_ticket_action" model="ir.actions.act_window">
         <field name="name">Repairs</field>
         <field name="res_model">repair.ticket</field>
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_repair_ticket_root" name="Repairs" action="action_repair_ticket"/>
+    <menuitem id="repair_ticket_menu_root" name="Repairs" action="repair_ticket_action"/>
 </odoo>

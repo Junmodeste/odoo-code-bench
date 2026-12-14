@@ -47,6 +47,7 @@ class TestLibraryBook(TransactionCase):
 
     def test_internal_user_access(self):
         user = new_test_user(self.env, login="ocb_internal", groups="base.group_user")
+        self.env.invalidate_all()
         book = self.env["library.book"].with_user(user).create({"name": "Mine"})
         book.write({"pages": 10})
         self.assertEqual(book.pages, 10)

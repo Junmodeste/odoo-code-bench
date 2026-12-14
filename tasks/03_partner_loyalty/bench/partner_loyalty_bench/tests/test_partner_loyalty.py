@@ -4,9 +4,10 @@ from odoo.tests import TransactionCase, tagged
 
 @tagged("post_install", "-at_install")
 class TestPartnerLoyalty(TransactionCase):
-    def setUp(self):
-        super().setUp()
-        self.partner = self.env["res.partner"].create({"name": "Awa"})
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.partner = cls.env["res.partner"].create({"name": "Awa"})
 
     def test_defaults_and_levels(self):
         self.assertEqual(self.partner.loyalty_points, 0)

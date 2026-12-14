@@ -37,11 +37,11 @@
         </field>
     </record>
 
-    <record id="action_event_budget" model="ir.actions.act_window">
+    <record id="event_budget_action" model="ir.actions.act_window">
         <field name="name">Event Budgets</field>
         <field name="res_model">event.budget</field>
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_event_budget_root" name="Event Budgets" action="action_event_budget"/>
+    <menuitem id="event_budget_menu_root" name="Event Budgets" action="event_budget_action"/>
 </odoo>

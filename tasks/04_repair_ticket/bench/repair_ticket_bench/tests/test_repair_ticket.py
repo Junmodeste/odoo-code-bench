@@ -74,6 +74,7 @@ class TestRepairTicket(TransactionCase):
         self.assertIn("chatter", form)
         self.assertTrue(self.env["ir.ui.menu"].search([("name", "=", "Repairs")]))
         user = new_test_user(self.env, login="ocb_repair", groups="base.group_user")
+        self.env.invalidate_all()
         ticket = self.env["repair.ticket"].with_user(user).create({"partner_id": self.customer.id})
         ticket.action_start()
         self.assertEqual(ticket.state, "in_progress")
