@@ -14,8 +14,12 @@ Pas de juge LLM, pas de comparaison de texte : un module réussit seulement s'il
 ### Classement
 
 <!-- leaderboard:start -->
-_No results yet._
+| # | Model / agent | Odoo | Solved | Date |
+|---|---|---|---|---|
+| 1 | Claude Code (Opus) | 19.0 | 5/5 (100 %) | 2026-12-14 |
 <!-- leaderboard:end -->
+
+Premier constat : Claude Code (`--model opus`, abonnement Pro) réussit les 5 tâches actuelles. Des tâches plus difficiles (rapports QWeb, contrôleurs, OWL, multi-société, portages entre versions) arrivent pour départager les modèles.
 
 ### Les tâches (Odoo 19)
 
@@ -66,7 +70,7 @@ No LLM judge, no text matching: a module passes only if it installs and passes e
 
 ### Leaderboard
 
-See the leaderboard above (same table for both languages).
+See the leaderboard above (same table for both languages). First finding: Claude Code (`--model opus`, Pro subscription) solves all 5 current tasks. Harder tasks (QWeb reports, controllers, OWL, multi-company, ports between versions) are coming to separate the models.
 
 ### Tasks (Odoo 19)
 
