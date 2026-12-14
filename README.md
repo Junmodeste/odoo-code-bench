@@ -16,10 +16,10 @@ Pas de juge LLM, pas de comparaison de texte : un module réussit seulement s'il
 <!-- leaderboard:start -->
 | # | Model / agent | Odoo | Solved | Date |
 |---|---|---|---|---|
-| 1 | Claude Code (Opus) | 19.0 | 5/5 (100 %) | 2026-12-14 |
+| 1 | Claude Code (Opus) | 19.0 | 10/10 (100 %) | 2026-12-14 |
 <!-- leaderboard:end -->
 
-Premier constat : Claude Code (`--model opus`, abonnement Pro) a réussi les 5 premières tâches (run du 2026-12-14, avant l'ajout de `06_company_expense` ; pas encore noté sur 6). Des tâches plus difficiles arrivent pour départager les modèles : la première, `06_company_expense`, porte sur le multi-société et un rapport QWeb ; suivront contrôleurs, OWL et portages entre versions.
+Constat : Claude Code (`--model opus`, abonnement Pro, `--permission-mode acceptEdits`) réussit les 10 tâches, y compris multi-société, rapports QWeb, contrôleurs et tâches planifiées. Les prochaines tâches viseront ce qui reste difficile : widgets OWL, portage d'un module ancien vers Odoo 19, correction de failles de sécurité et de requêtes N+1.
 
 ### Les tâches (Odoo 19)
 
@@ -31,6 +31,10 @@ Premier constat : Claude Code (`--model opus`, abonnement Pro) a réussi les 5 p
 | `04_repair_ticket` | `ir.sequence`, machine à états, chatter et suivi des modifications (`mail.thread`) |
 | `05_partner_tag_wizard` | assistant (`TransientModel`), valeurs par défaut depuis le contexte, action liée au menu « Action » |
 | `06_company_expense` | multi-société : règle d'enregistrement selon les sociétés choisies, cohérence des sociétés (`check_company`), `Monetary`, agrégation `_read_group` qui respecte les règles, rapport PDF QWeb dans `web.external_layout` |
+| `07_delivery_note` | rapport PDF QWeb (une page par bon, lignes, total), action dans le menu « Imprimer » |
+| `08_library_api` | contrôleurs : route HTTP publique en JSON sans fuite de champs internes, route JSON-RPC réservée aux connectés, droits portail/public |
+| `09_course_catalog` | champ calculé non stocké utilisable dans les domaines, nom affiché `[CODE] Nom`, recherche par code, contraintes, statistiques `_read_group` |
+| `10_library_overdue` | tâche planifiée (`ir.cron`), activités (`mail.activity`), exécution répétée sans doublon |
 
 Chaque tâche contient un énoncé (`prompt.md`), un module de tests cachés (`bench/`) et une solution de référence (`reference/`). La CI vérifie que le correcteur **réussit toutes les références et fait échouer un module vide** : un correcteur qui ne voit que du vert ne prouve rien.
 
@@ -42,7 +46,7 @@ Chaque tâche contient un énoncé (`prompt.md`), un module de tests cachés (`b
 ### Installation et utilisation
 
 1. `git clone https://github.com/Junmodeste/odoo-code-bench && cd odoo-code-bench && pip install -e .`
-2. Vérifier le correcteur : `odoo-code-bench run --provider reference --expect 6`
+2. Vérifier le correcteur : `odoo-code-bench run --provider reference --expect 10`
 3. Noter un modèle ou un agent, puis mettre à jour le classement :
 
 ```bash
@@ -71,7 +75,7 @@ No LLM judge, no text matching: a module passes only if it installs and passes e
 
 ### Leaderboard
 
-See the leaderboard above (same table for both languages). First finding: Claude Code (`--model opus`, Pro subscription) solved the first 5 tasks (run of 2026-12-14, before `06_company_expense` was added; not yet graded on 6). Harder tasks are coming to separate the models: the first one, `06_company_expense`, covers multi-company and a QWeb report; controllers, OWL and ports between versions will follow.
+See the leaderboard above (same table for both languages). Finding: Claude Code (`--model opus`, Pro subscription, `--permission-mode acceptEdits`) solves all 10 tasks, multi-company, QWeb reports, controllers and scheduled actions included. The next tasks will target what remains hard: OWL widgets, porting an old module to Odoo 19, fixing security holes and N+1 queries.
 
 ### Tasks (Odoo 19)
 
@@ -83,6 +87,10 @@ See the leaderboard above (same table for both languages). First finding: Claude
 | `04_repair_ticket` | `ir.sequence`, state machine, chatter and field tracking (`mail.thread`) |
 | `05_partner_tag_wizard` | wizard (`TransientModel`), defaults from the context, action bound to the "Action" menu |
 | `06_company_expense` | multi-company: record rule on the selected companies, company consistency (`check_company`), `Monetary`, `_read_group` aggregation that honours the rules, QWeb PDF report in `web.external_layout` |
+| `07_delivery_note` | QWeb PDF report (one page per note, lines, total), action in the "Print" menu |
+| `08_library_api` | controllers: public HTTP route returning JSON without leaking internal fields, JSON-RPC route for logged-in users, portal/public rights |
+| `09_course_catalog` | searchable non-stored computed field, `[CODE] Name` display name, search by code, constraints, `_read_group` statistics |
+| `10_library_overdue` | scheduled action (`ir.cron`), activities (`mail.activity`), repeated runs without duplicates |
 
 Each task has a prompt (`prompt.md`), a hidden tests addon (`bench/`) and a reference solution (`reference/`). CI checks that the grader **passes every reference and fails an empty module**: a grader that only ever shows green proves nothing.
 
@@ -94,7 +102,7 @@ Each task has a prompt (`prompt.md`), a hidden tests addon (`bench/`) and a refe
 ### Install and use
 
 1. `git clone https://github.com/Junmodeste/odoo-code-bench && cd odoo-code-bench && pip install -e .`
-2. Check the grader: `odoo-code-bench run --provider reference --expect 6`
+2. Check the grader: `odoo-code-bench run --provider reference --expect 10`
 3. Grade a model or an agent, then update the leaderboard (commands above).
 
 ### Security
