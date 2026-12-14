@@ -17,9 +17,11 @@ Pas de juge LLM, pas de comparaison de texte : un module réussit seulement s'il
 | # | Model / agent | Odoo | Solved | Date |
 |---|---|---|---|---|
 | 1 | Claude Code (Opus) | 19.0 | 10/10 (100 %) | 2026-12-14 |
+| 2 | Claude Code (Sonnet) | 19.0 | 10/10 (100 %) | 2026-12-14 |
+| 3 | Claude Code (Haiku) | 19.0 | 9/10 (90 %) | 2026-12-14 |
 <!-- leaderboard:end -->
 
-Constat : Claude Code (`--model opus`, abonnement Pro, `--permission-mode acceptEdits`) réussit les 10 tâches, y compris multi-société, rapports QWeb, contrôleurs et tâches planifiées. Les prochaines tâches viseront ce qui reste difficile : widgets OWL, portage d'un module ancien vers Odoo 19, correction de failles de sécurité et de requêtes N+1.
+Constat : avec Claude Code (abonnement Pro, `--permission-mode acceptEdits`), Opus et Sonnet réussissent les 10 tâches ; Haiku en réussit 9 et rate la cohérence des sociétés de `06_company_expense` (aucune `UserError` quand le fournisseur appartient à une autre société). Les prochaines tâches viseront ce qui reste difficile : widgets OWL, portage d'un module ancien vers Odoo 19, correction de failles de sécurité et de requêtes N+1.
 
 ### Les tâches (Odoo 19)
 
@@ -75,7 +77,7 @@ No LLM judge, no text matching: a module passes only if it installs and passes e
 
 ### Leaderboard
 
-See the leaderboard above (same table for both languages). Finding: Claude Code (`--model opus`, Pro subscription, `--permission-mode acceptEdits`) solves all 10 tasks, multi-company, QWeb reports, controllers and scheduled actions included. The next tasks will target what remains hard: OWL widgets, porting an old module to Odoo 19, fixing security holes and N+1 queries.
+See the leaderboard above (same table for both languages). Finding: with Claude Code (Pro subscription, `--permission-mode acceptEdits`), Opus and Sonnet solve all 10 tasks; Haiku solves 9 and misses the company consistency of `06_company_expense` (no `UserError` when the supplier belongs to another company). The next tasks will target what remains hard: OWL widgets, porting an old module to Odoo 19, fixing security holes and N+1 queries.
 
 ### Tasks (Odoo 19)
 
