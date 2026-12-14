@@ -1,0 +1,7 @@
+{
+  "title": "Scheduled action and activities",
+  "module": "library_overdue",
+  "odoo_versions": [
+    "19.0"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "title": "QWeb PDF report in the external layout",
+  "module": "delivery_note",
+  "odoo_versions": [
+    "19.0"
+  ]
+}

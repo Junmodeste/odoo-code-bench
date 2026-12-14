@@ -1,0 +1,7 @@
+{
+  "title": "HTTP and JSON-RPC controllers, public data, access rights",
+  "module": "library_api",
+  "odoo_versions": [
+    "19.0"
+  ]
+}

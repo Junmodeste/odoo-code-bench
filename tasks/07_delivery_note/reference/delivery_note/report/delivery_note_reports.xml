@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- XML ids: action_report_delivery_note instead of delivery_note_action_report, because the task
+         prompt and its hidden tests require this id. -->
+    <record id="action_report_delivery_note" model="ir.actions.report">
+        <field name="name">Delivery Note</field>
+        <field name="model">delivery.note</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">delivery_note.report_delivery_note</field>
+        <field name="report_file">delivery_note.report_delivery_note</field>
+        <field name="print_report_name">'Delivery Note - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_delivery_note"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

@@ -1,0 +1,7 @@
+{
+  "title": "Searchable computed field, display name, _read_group, constraints",
+  "module": "course_catalog",
+  "odoo_versions": [
+    "19.0"
+  ]
+}
