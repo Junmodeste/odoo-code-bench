@@ -1,0 +1,5 @@
+{
+  "title": "Security audit and fix of an existing addon (SQL injection, sudo, record rules, controller)",
+  "module": "support_ticket",
+  "odoo_versions": ["19.0"]
+}

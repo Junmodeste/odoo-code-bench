@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="support_ticket_rule_portal" model="ir.rule">
+        <field name="name">Support ticket: portal users see their own tickets</field>
+        <field name="model_id" ref="model_support_ticket"/>
+        <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>
+        <field name="groups" eval="[Command.link(ref('base.group_portal'))]"/>
+    </record>
+</odoo>

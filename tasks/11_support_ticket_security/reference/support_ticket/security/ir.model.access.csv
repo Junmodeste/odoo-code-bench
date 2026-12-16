@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_support_ticket_user,support.ticket user,model_support_ticket,base.group_user,1,1,1,1
+access_support_ticket_portal,support.ticket portal,model_support_ticket,base.group_portal,1,0,0,0
