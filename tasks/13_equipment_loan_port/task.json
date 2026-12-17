@@ -1,0 +1,5 @@
+{
+  "title": "Port an Odoo 16.0 addon to Odoo 19.0 (views, ORM, constraints, scheduled action)",
+  "module": "equipment_loan",
+  "odoo_versions": ["19.0"]
+}
