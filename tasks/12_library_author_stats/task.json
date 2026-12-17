@@ -1,0 +1,5 @@
+{
+  "title": "Performance fix of an existing addon (N+1 queries under a query budget)",
+  "module": "library_stats",
+  "odoo_versions": ["19.0"]
+}

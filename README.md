@@ -21,7 +21,7 @@ Pas de juge LLM, pas de comparaison de texte : un module réussit seulement s'il
 | 3 | Claude Code (Haiku) | 19.0 | 9/10 (90 %) | 2026-12-14 |
 <!-- leaderboard:end -->
 
-Constat : avec Claude Code (abonnement Pro, `--permission-mode acceptEdits`), Opus et Sonnet réussissent les 10 tâches ; Haiku en réussit 9 et rate la cohérence des sociétés de `06_company_expense` (aucune `UserError` quand le fournisseur appartient à une autre société). Ces scores ont été mesurés sur les tâches 01 à 10 ; la tâche 11 (correction de failles) n'a pas encore été notée. Les prochaines tâches viseront ce qui reste difficile : widgets OWL, portage d'un module ancien vers Odoo 19 et requêtes N+1.
+Constat : avec Claude Code (abonnement Pro, `--permission-mode acceptEdits`), Opus et Sonnet réussissent les 10 tâches ; Haiku en réussit 9 et rate la cohérence des sociétés de `06_company_expense` (aucune `UserError` quand le fournisseur appartient à une autre société). Ces scores ont été mesurés sur les tâches 01 à 10 ; les tâches 11 (correction de failles) et 12 (requêtes N+1) n'ont pas encore été notées. Les prochaines tâches viseront ce qui reste difficile : widgets OWL et portage d'un module ancien vers Odoo 19.
 
 ### Les tâches (Odoo 19)
 
@@ -38,6 +38,7 @@ Constat : avec Claude Code (abonnement Pro, `--permission-mode acceptEdits`), Op
 | `09_course_catalog` | champ calculé non stocké utilisable dans les domaines, nom affiché `[CODE] Nom`, recherche par code, contraintes, statistiques `_read_group` |
 | `10_library_overdue` | tâche planifiée (`ir.cron`), activités (`mail.activity`), exécution répétée sans doublon |
 | `11_support_ticket_security` | audit et correction d'un module existant fourni dans l'énoncé : injection SQL, `sudo()` abusif, droits et règle d'enregistrement portail, route publique qui fuit des champs |
+| `12_library_author_stats` | correction de performance d'un module existant fourni dans l'énoncé : requêtes N+1 dans des champs calculés non stockés et un rapport ; le nombre de requêtes SQL ne doit pas grandir avec le nombre d'enregistrements (3 contre 30 auteurs), valeurs à jour dans la transaction, livres archivés exclus |
 
 Chaque tâche contient un énoncé (`prompt.md`), un module de tests cachés (`bench/`) et une solution de référence (`reference/`). La CI vérifie que le correcteur **réussit toutes les références et fait échouer un module vide** : un correcteur qui ne voit que du vert ne prouve rien.
 
@@ -49,7 +50,7 @@ Chaque tâche contient un énoncé (`prompt.md`), un module de tests cachés (`b
 ### Installation et utilisation
 
 1. `git clone https://github.com/Junmodeste/odoo-code-bench && cd odoo-code-bench && pip install -e .`
-2. Vérifier le correcteur : `odoo-code-bench run --provider reference --expect 11`
+2. Vérifier le correcteur : `odoo-code-bench run --provider reference --expect 12`
 3. Noter un modèle ou un agent, puis mettre à jour le classement :
 
 ```bash
@@ -78,7 +79,7 @@ No LLM judge, no text matching: a module passes only if it installs and passes e
 
 ### Leaderboard
 
-See the leaderboard above (same table for both languages). Finding: with Claude Code (Pro subscription, `--permission-mode acceptEdits`), Opus and Sonnet solve all 10 tasks; Haiku solves 9 and misses the company consistency of `06_company_expense` (no `UserError` when the supplier belongs to another company). These scores were measured on tasks 01 to 10; task 11 (security fixes) has not been graded yet. The next tasks will target what remains hard: OWL widgets, porting an old module to Odoo 19 and N+1 queries.
+See the leaderboard above (same table for both languages). Finding: with Claude Code (Pro subscription, `--permission-mode acceptEdits`), Opus and Sonnet solve all 10 tasks; Haiku solves 9 and misses the company consistency of `06_company_expense` (no `UserError` when the supplier belongs to another company). These scores were measured on tasks 01 to 10; tasks 11 (security fixes) and 12 (N+1 queries) have not been graded yet. The next tasks will target what remains hard: OWL widgets and porting an old module to Odoo 19.
 
 ### Tasks (Odoo 19)
 
@@ -95,6 +96,7 @@ See the leaderboard above (same table for both languages). Finding: with Claude 
 | `09_course_catalog` | searchable non-stored computed field, `[CODE] Name` display name, search by code, constraints, `_read_group` statistics |
 | `10_library_overdue` | scheduled action (`ir.cron`), activities (`mail.activity`), repeated runs without duplicates |
 | `11_support_ticket_security` | audit and fix of an existing addon given in the prompt: SQL injection, misused `sudo()`, portal access rights and record rule, public route leaking fields |
+| `12_library_author_stats` | performance fix of an existing addon given in the prompt: N+1 queries in non-stored computed fields and a report; the SQL query count must not grow with the number of records (3 vs 30 authors), values kept up to date in the transaction, archived books excluded |
 
 Each task has a prompt (`prompt.md`), a hidden tests addon (`bench/`) and a reference solution (`reference/`). CI checks that the grader **passes every reference and fails an empty module**: a grader that only ever shows green proves nothing.
 
@@ -106,7 +108,7 @@ Each task has a prompt (`prompt.md`), a hidden tests addon (`bench/`) and a refe
 ### Install and use
 
 1. `git clone https://github.com/Junmodeste/odoo-code-bench && cd odoo-code-bench && pip install -e .`
-2. Check the grader: `odoo-code-bench run --provider reference --expect 11`
+2. Check the grader: `odoo-code-bench run --provider reference --expect 12`
 3. Grade a model or an agent, then update the leaderboard (commands above).
 
 ### Security
