@@ -2,6 +2,7 @@ import argparse
 import datetime
 import json
 import re
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -32,6 +33,14 @@ def cmd_list(args):
         print(f"{task.id:24} {task.module:24} {','.join(task.odoo_versions):10} {task.title}")
 
 
+def keep_module(src: Path, target: Path) -> None:
+    """Copy a generated module for later review; a previous copy is replaced, not merged."""
+    if target.is_dir():
+        shutil.rmtree(target)
+    # symlinks=True: a link made by an agent is copied as a link, never followed out of its folder.
+    shutil.copytree(src, target, symlinks=True)
+
+
 def cmd_run(args):
     tasks = load_tasks(args.tasks_dir, args.task or None)
     tasks = [t for t in tasks if args.odoo in t.odoo_versions]
@@ -50,6 +59,8 @@ def cmd_run(args):
                     note, meta = f"unsafe answer: {exc}", {}
                 else:
                     note, meta = gen.note, gen.meta
+                if args.keep and (dest / task.module).is_dir():
+                    keep_module(dest / task.module, args.keep / task.id / task.module)
                 if gen and gen.ok:
                     result = grader.grade(task, dest / task.module)
                 else:
@@ -125,7 +136,8 @@ def make_parser():
     run.add_argument("--image", help="Odoo Docker image (default odoo:<major>)")
     run.add_argument("--task", action="append", help="only this task id (repeatable)")
     run.add_argument("--out", type=Path, help="folder for the JSON results")
-    run.add_argument("--expect", type=int, help="exit with an error unless exactly N tasks are solved")
+    run.add_argument("--keep", type=Path, help="copy each generated module to <KEEP>/<task id>/ for review")
+    run.add_argument("--expect",type=int, help="exit with an error unless exactly N tasks are solved")
     run.add_argument("--verbose", action="store_true", help="print the end of the Odoo log of failed tasks")
     run.set_defaults(func=cmd_run)
 

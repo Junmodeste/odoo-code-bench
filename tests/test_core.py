@@ -2,9 +2,10 @@ import json
 
 import pytest
 
+from odoo_code_bench import cli
 from odoo_code_bench.cli import leaderboard_markdown, make_parser
 from odoo_code_bench.files import UnsafePathError, extract_files, write_files
-from odoo_code_bench.grader import is_pass, parse_log
+from odoo_code_bench.grader import TaskResult, is_pass, parse_log
 from odoo_code_bench.tasks import load_tasks
 
 ANSWER = """Here is the module.
@@ -76,6 +77,33 @@ def test_leaderboard(tmp_path):
     assert board[2].startswith("| 1 | model-b")
     assert board[3].startswith("| 2 | model-a")
     assert not any("reference" in line for line in board)
+
+
+def test_run_keeps_generated_modules(tmp_path, monkeypatch):
+    class FakeGrader:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def grade(self, task, module_dir):
+            assert (module_dir / "__manifest__.py").is_file()
+            return TaskResult(task.id, True, True, 1, 0, 0, 0.0, "")
+
+    monkeypatch.setattr(cli, "Grader", FakeGrader)
+    keep = tmp_path / "keep"
+    stale = keep / "01_library_book" / "library_book" / "stale.py"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("old")
+    args = make_parser().parse_args(["run", "--provider", "null", "--task", "01_library_book", "--keep", str(keep)])
+    args.func(args)
+    kept = keep / "01_library_book" / "library_book"
+    assert (kept / "__manifest__.py").is_file()
+    assert not stale.exists()
 
 
 def test_parser():

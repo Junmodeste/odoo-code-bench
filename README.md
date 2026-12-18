@@ -60,6 +60,8 @@ odoo-code-bench run --provider agent --label "Claude Code" --agent-cmd "claude -
 odoo-code-bench leaderboard --readme README.md
 ```
 
+Pour relire le code produit (et pas seulement le score), ajoutez `--keep generated` : chaque module est copié dans `generated/<tâche>/<module>/`, qu'il passe ou non (une copie précédente est remplacée).
+
 ### Sécurité
 
 Le code produit par un modèle n'est jamais importé sur votre machine : il ne s'exécute que dans des conteneurs jetables, sur un réseau Docker interne (sans internet), monté en lecture seule, avec limites de mémoire, de CPU et de temps. Les chemins de fichiers des réponses sont filtrés (pas de chemin absolu ni de `..`).
@@ -111,7 +113,7 @@ Each task has a prompt (`prompt.md`), a hidden tests addon (`bench/`) and a refe
 
 1. `git clone https://github.com/Junmodeste/odoo-code-bench && cd odoo-code-bench && pip install -e .`
 2. Check the grader: `odoo-code-bench run --provider reference --expect 13`
-3. Grade a model or an agent, then update the leaderboard (commands above).
+3. Grade a model or an agent, then update the leaderboard (commands above). Add `--keep generated` to review the code itself: each module is copied to `generated/<task>/<module>/`, passed or not (a previous copy is replaced).
 
 ### Security
 
